@@ -1,0 +1,123 @@
+[
+  {
+    "example_id": "strong_long_bias",
+    "description": "Esempio di output ORDERFLOW agent con bias long forte e alta probabilità",
+    "output": {
+      "agent_id": "orderflow",
+      "timestamp": "2026-01-27T14:30:00Z",
+      "bias_direction": "long",
+      "bias_strength": 0.85,
+      "probability": 0.75,
+      "time_horizon": "session",
+      "reasoning_summary": "Cumulative delta fortemente positivo (+15,200 contratti) su breakout di massimo settimanale (4505.0). Footprint mostra buy aggressivi persistenti su ultimi 10 livelli di prezzo con poca reazione contraria. Pattern di assorbimento non presente: prezzo estende il range con follow-through. Applicando concetto 'delta coerente con struttura' e 'breakout con follow-through' dal knowledge layer, bias long con alta confidenza. Nessuna limitazione rilevante: volume alto, contesto pulito, nessuna news imminente.",
+      "key_concepts_used": [
+        "delta",
+        "absorption",
+        "liquidity_imbalances"
+      ],
+      "confidence_factors": [
+        "strong_delta_coherence_with_price",
+        "breakout_at_key_level",
+        "no_absorption_pattern",
+        "high_volume_context",
+        "persistent_aggressive_buy_sequences"
+      ],
+      "limitations": [],
+      "metadata": {
+        "instrument": "ES",
+        "session": "regular",
+        "analysis_timeframe": "5min"
+      }
+    }
+  },
+  {
+    "example_id": "no_call_low_volume",
+    "description": "Esempio di output ORDERFLOW agent con no_call per volume insufficiente",
+    "output": {
+      "agent_id": "orderflow",
+      "timestamp": "2026-01-27T04:00:00Z",
+      "bias_direction": "no_call",
+      "bias_strength": 0.0,
+      "probability": 0.0,
+      "time_horizon": "intraday",
+      "reasoning_summary": "Premarket con volume estremamente basso (meno del 5% del volume medio di sessione). Pattern di orderflow non riconoscibili: delta oscillante senza direzionalità, footprint con barre vuote, tape quasi fermo. Nessun concetto del knowledge layer applicabile in questo contesto di bassa liquidità. Impossibile produrre bias affidabile. Sistema dovrebbe attendere sessione regolare con volume sufficiente.",
+      "key_concepts_used": [],
+      "confidence_factors": [],
+      "limitations": [
+        "extremely_low_volume",
+        "premarket_context",
+        "no_recognizable_patterns",
+        "insufficient_liquidity_for_analysis"
+      ],
+      "metadata": {
+        "instrument": "ES",
+        "session": "premarket",
+        "analysis_timeframe": "5min"
+      }
+    }
+  },
+  {
+    "example_id": "neutral_balanced_orderflow",
+    "description": "Esempio di output ORDERFLOW agent con bias neutral per orderflow bilanciato",
+    "output": {
+      "agent_id": "orderflow",
+      "timestamp": "2026-01-27T15:45:00Z",
+      "bias_direction": "neutral",
+      "bias_strength": 0.3,
+      "probability": 0.65,
+      "time_horizon": "intraday",
+      "reasoning_summary": "Delta bilanciato con rotazioni continue tra buy e sell aggressivi. Cumulative delta oscillante intorno a zero (±500 contratti). Footprint mostra distribuzione uniforme di volume tra livelli di prezzo senza concentrazioni evidenti. Nessun pattern di assorbimento o sbilanciamento chiaro identificato. Mercato in range stretto (4498-4502) senza direzionalità. Applicando concetto 'delta bilanciato' e 'range-bound market' dal knowledge layer, bias neutral con moderata confidenza che il range continui. Limitazione: bassa chiarezza direzionale.",
+      "key_concepts_used": [
+        "delta",
+        "liquidity_imbalances"
+      ],
+      "confidence_factors": [
+        "balanced_orderflow",
+        "consistent_range_behavior",
+        "no_extreme_imbalances"
+      ],
+      "limitations": [
+        "low_directional_clarity",
+        "range_bound_market",
+        "oscillating_delta"
+      ],
+      "metadata": {
+        "instrument": "NQ",
+        "session": "regular",
+        "analysis_timeframe": "15min"
+      }
+    }
+  },
+  {
+    "example_id": "short_bias_with_absorption",
+    "description": "Esempio di output ORDERFLOW agent con bias short identificando pattern di assorbimento",
+    "output": {
+      "agent_id": "orderflow",
+      "timestamp": "2026-01-27T16:15:00Z",
+      "bias_direction": "short",
+      "bias_strength": 0.70,
+      "probability": 0.68,
+      "time_horizon": "session",
+      "reasoning_summary": "Cumulative delta fortemente positivo (+8,500 contratti) ma prezzo bloccato ai massimi di sessione (4510.0) senza estendere il range. Footprint mostra barre con delta positivo elevato vicino al massimo ma con poca progressione del prezzo. Pattern di assorbimento identificato: buy aggressivi vengono 'mangiati' da sell passivi senza movimento del prezzo. Applicando concetto 'assorbimento di buy ai massimi' dal knowledge layer, questo suggerisce presenza di venditori forti che distribuiscono. Bias short con moderata-alta confidenza per possibile esaurimento del movimento rialzista. Limitazione: pattern potrebbe richiedere più tempo per svilupparsi.",
+      "key_concepts_used": [
+        "delta",
+        "absorption",
+        "liquidity_imbalances"
+      ],
+      "confidence_factors": [
+        "clear_absorption_pattern_at_resistance",
+        "delta_divergence_from_price",
+        "key_level_rejection"
+      ],
+      "limitations": [
+        "pattern_may_require_more_time",
+        "moderate_volume_context"
+      ],
+      "metadata": {
+        "instrument": "ES",
+        "session": "regular",
+        "analysis_timeframe": "5min"
+      }
+    }
+  }
+]
