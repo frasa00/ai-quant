@@ -1,0 +1,131 @@
+
+# AI Quant Multi-Agent System — Technical Context
+
+## 1. Obiettivo del progetto
+
+Stiamo costruendo un **sistema AI quantitativo multi-agente** che interpreta diversi domini di mercato (orderflow, opzioni, macro, struttura) e produce **bias probabilistici**, non segnali diretti di trading.  
+È un sistema di **analisi cognitiva del mercato**, non un semplice bot.
+
+### Differenze rispetto a sistemi tradizionali
+
+| Sistema Tradizionale | Questo Sistema |
+|----------------------|----------------|
+| Regole fisse | Interpretazione contestuale |
+| Indicatori → trade | Conoscenza → bias → strategie |
+| Deterministico | Probabilistico |
+| Logica dentro la strategia | Logica nei layer cognitivi |
+| Un solo modello | Multi-agente specializzato |
+
+---
+
+## 2. Architettura generale
+
+### Struttura a piramide
+
+```text
+Raw Market Data
+        ↓
+Feature Engineering Layer
+        ↓
+Domain AI Agents
+        ↓
+Meta-Agent (Bias Synthesizer)
+        ↓
+Strategy Logic Layer
+        ↓
+Risk Management Layer
+        ↓
+Execution Abstraction Layer
+```
+
+### Ruoli degli agenti
+
+| Agent | Dominio | Output |
+|------|--------|--------|
+| Orderflow Agent | Microstruttura | Bias da flusso ordini |
+| Options Agent | Posizionamento e livelli opzioni | Bias da struttura opzioni |
+| Macro Agent | Regime macro | Bias di regime |
+| Structure Agent | Struttura del prezzo | Bias tecnico |
+| Meta-Agent | Sintesi globale | Bias finale coerente |
+
+Filosofia: sistema **probabilistico e modulare**, non rule-based rigido.
+
+---
+
+## 3. Orderflow / Microstruttura
+
+### Concetti chiave modellati
+
+- **Delta** → pressione aggressiva visibile  
+- **Absorption** → liquidità passiva che blocca gli aggressivi  
+- **Liquidity behavior** → distribuzione e risposta della liquidità  
+- **Stop runs / exhaustion** → dinamiche di trappola o esaurimento  
+- **Contesto livelli** → session high/low, weekly high/low  
+
+Questi concetti sono **input cognitivi**, non segnali meccanici.
+
+---
+
+## 4. Layer tecnici del framework
+
+| Layer | Funzione |
+|------|----------|
+| Data Ingestion | Feed market data |
+| Feature Engineering | Trasformazione dati grezzi |
+| AI Agent Logic | Interpretazione domain-based |
+| Meta-Agent | Aggregazione bias |
+| Strategy Logic Layer | Strategie tecniche pure |
+| Backtesting Engine | Simulazione storica |
+| Risk Layer | Gestione esposizione |
+| Execution Abstraction | Collegamento broker/API |
+| Experiment Tracking | Log e versionamento esperimenti |
+| Knowledge Base | Memoria cognitiva markdown |
+
+---
+
+## 5. Knowledge Base
+
+```text
+knowledge/
+   orderflow/
+       concepts/
+       patterns/
+       signals/
+```
+
+Contiene definizioni operative e relazioni tra concetti di mercato.
+
+---
+
+## 6. Filosofia operativa
+
+- Modularità totale
+- Tracciabilità delle decisioni
+- AI come struttura e sintesi, non scorciatoia
+
+---
+
+## 7. Stato attuale del progetto
+
+### Definito concettualmente
+
+- Architettura multi-agente  
+- Ruolo del Meta-Agent  
+- Knowledge layer orderflow  
+- Logica cognitiva Orderflow Agent  
+
+### Da implementare in codice
+
+- Agenti Python  
+- Pipeline dati  
+- Meta-agent engine  
+- Strategy layer  
+- Risk & execution  
+- Backtesting framework  
+- Experiment tracking  
+
+---
+
+## Sintesi finale
+
+Framework cognitivo probabilistico per trading quantitativo, modulare e scalabile, progettato per separare **conoscenza, interpretazione e esecuzione**.
